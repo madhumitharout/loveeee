@@ -1,0 +1,133 @@
+0<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Question 💌</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffc0cb;
+    font-family:'Courier New', monospace;
+    image-rendering: pixelated;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:#fff;
+    border:4px solid #000;
+    padding:40px;
+    box-shadow:8px 8px 0 #000;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:30px;
+}
+
+button{
+    font-family:'Courier New', monospace;
+    font-size:18px;
+    padding:12px 25px;
+    margin:10px;
+    border:3px solid black;
+    background:#fff;
+    cursor:pointer;
+    box-shadow:4px 4px 0 black;
+    position:relative;
+}
+
+button:active{
+    box-shadow:0 0 0 black;
+    transform:translate(4px,4px);
+}
+
+#letterBox{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    border:4px solid black;
+    padding:30px;
+    width:300px;
+    box-shadow:10px 10px 0 black;
+    transition:.3s;
+    z-index:10;
+}
+
+#letterBox.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.4);
+    display:none;
+}
+
+.overlay.show{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Do you love me? 💖</h1>
+    <button onclick="showLetter()">Yes 💕</button>
+    <button id="noBtn">No 💔</button>
+    <img src ="http://www.avatarsinpixels.com/minipix/eyJCYWNrZ3JvdW5kIjoiNiIsIkNhcGVCYWNrIjoiNCIsIkV5ZXMiOiIzIiwiTW91dGgiOiI2IiwiU29ja3MiOiI2IiwiR2xvdmVzIjoiNCIsIlBhbnRzIjoiMiIsIlRvcCI6IjE1IiwiQmVsdCI6IjEiLCJKYWNrZXQiOiIzIiwiQ2FwZSI6IjQiLCJIYWlyIjoiMyIsInNraW5Ub25lIjoiZjA5YTYyIiwiZXllc1RvbmUiOiI2OTQzMzMiLCJleWVzVG9uZTIiOiI4MWVjMTciLCJtYXNrVG9uZSI6IjY2MzViNiIsImhhaXJUb25lIjoiMDAwMDAwIiwiaGFpclRvbmUyIjoiMDJhOTlhIiwidW5kZXJ3ZWFyVG9uZSI6ImM4ZGQ5MyIsInVuZGVyd2VhclRvbmUyIjoiMGM1OWFiIiwicGFudHNUb25lIjoiNWMzOTk4IiwicGFudHNUb25lMiI6IjdlMWFmNyIsInRvcFRvbmUiOiJlYzI5NGQiLCJ0b3BUb25lMiI6IjAzNzNiYyIsIndpbmdzVG9uZSI6ImEzYTYyZiIsIndpbmdzVG9uZTIiOiI1YThlZjUiLCJzaG9lc1RvbmUiOiI0OWQyZWEiLCJzb2Nrc1RvbmUiOiJkNDhiNDAiLCJzb2Nrc1RvbmUyIjoiMGM4ZDNmIiwiZ2xvdmVzVG9uZSI6ImQwOTdmZSIsImdsb3Zlc1RvbmUyIjoiYjZlMGY2IiwiaGF0VG9uZSI6ImFjMTkxMCIsImhhdFRvbmUyIjoiOGUxNjQ3IiwiY2FwZVRvbmUiOiIwZjU0NzIiLCJjYXBlVG9uZTIiOiIyNGU2ZWYiLCJiZWx0VG9uZSI6ImVlOWNhNyIsImphY2tldFRvbmUiOiI2OTQzMzMiLCJqYWNrZXRUb25lMiI6ImE5MmZlZCIsIm5lY2tUb25lIjoiNTNjMGRmIiwibmVja1RvbmUyIjoiOWJhZGE5In0=/1/show.png"width='150'>
+    <img src ="http://www.avatarsinpixels.com/minipix/eyJCYWNrZ3JvdW5kIjoiMiIsIkhhaXJMb3dlciI6IjEiLCJDYXBlQmFjayI6IjQiLCJFeWVzIjoiMyIsIk1vdXRoIjoiMTQiLCJTb2NrcyI6IjciLCJQYW50cyI6IjMiLCJUb3AiOiIxMSIsIkJlbHQiOiIxIiwiSmFja2V0IjoiMyIsIkNhcGUiOiI0Iiwic2tpblRvbmUiOiJlZWJhOTgiLCJleWVzVG9uZSI6IjY5NDMzMyIsImV5ZXNUb25lMiI6IjgxZWMxNyIsIm1hc2tUb25lIjoiNjYzNWI2IiwiaGFpclRvbmUiOiIwMDAwMDAiLCJoYWlyVG9uZTIiOiIwMmE5OWEiLCJ1bmRlcndlYXJUb25lIjoiYzhkZDkzIiwidW5kZXJ3ZWFyVG9uZTIiOiIwYzU5YWIiLCJwYW50c1RvbmUiOiI1YzM5OTgiLCJwYW50c1RvbmUyIjoiN2UxYWY3IiwidG9wVG9uZSI6ImVjMjk0ZCIsInRvcFRvbmUyIjoiMDM3M2JjIiwid2luZ3NUb25lIjoiYTNhNjJmIiwid2luZ3NUb25lMiI6IjVhOGVmNSIsInNob2VzVG9uZSI6IjQ5ZDJlYSIsInNvY2tzVG9uZSI6ImQ0OGI0MCIsInNvY2tzVG9uZTIiOiIwYzhkM2YiLCJnbG92ZXNUb25lIjoiZDA5N2ZlIiwiZ2xvdmVzVG9uZTIiOiJiNmUwZjYiLCJoYXRUb25lIjoiYWMxOTEwIiwiaGF0VG9uZTIiOiI4ZTE2NDciLCJjYXBlVG9uZSI6IjBmNTQ3MiIsImNhcGVUb25lMiI6IjI0ZTZlZiIsImJlbHRUb25lIjoiZWU5Y2E3IiwiamFja2V0VG9uZSI6IjY5NDMzMyIsImphY2tldFRvbmUyIjoiYTkyZmVkIiwibmVja1RvbmUiOiI1M2MwZGYiLCJuZWNrVG9uZTIiOiI5YmFkYTkifQ==/1/show.png"width='150'>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div id="letterBox">
+    <h2>My Love 💌</h2>
+    <p>
+        i love you the most bbe paaa 
+        i dk y always time runs so fastwhen i am with you !
+        thank you for alwwys trying ur best for me thank you so very much paaaa
+        i am really lucky to have u in my life
+        love u tumba tumba jastiiiiiiiiiiiiiiiiiiiiiii. ❤️
+        <br><br>
+        I love you more than words can ever say.
+    </p>
+    <button onclick="closeLetter()">Close</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton(){
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function showLetter(){
+    document.getElementById("letterBox").classList.add("show");
+    document.getElementById("overlay").classList.add("show");
+}
+
+function closeLetter(){
+    document.getElementById("letterBox").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
